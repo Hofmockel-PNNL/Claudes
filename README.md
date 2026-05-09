@@ -37,20 +37,15 @@ no spec discipline). This repo is the middle path.
 ### Setup
 
 ```bash
-# 1. Clone (GitHub is primary; GitLab is mirror)
-git clone git@github.com:hofmockel/Claudes.git
+git clone git@github.com:Hofmockel-PNNL/Claudes.git
 cd Claudes
-
-# 2. Add the GitLab remote
-git remote add gitlab git@gitlab.com:<org>/Claudes.git
-git remote rename origin github   # optional clarity
-
-# 3. Personal settings (gitignored)
-cp .claude/settings.local.json.example .claude/settings.local.json
-
-# 4. Verify environment
-bash scripts/preflight.sh
+bash scripts/install.sh     # idempotent; safe to re-run in any worktree
+bash scripts/preflight.sh   # verify toolchain
 ```
+
+See [install.md](install.md) for the step-by-step guide, troubleshooting, and
+worktree setup. The installer never overwrites `.env`, `settings.local.json`,
+or existing git config — re-run it anytime.
 
 **Dual-remote workflow.** Both GitHub and GitLab must stay in sync.
 Use `bash scripts/push-all.sh` (or `/ship`, which calls it) — it pushes the current

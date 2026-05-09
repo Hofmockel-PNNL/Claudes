@@ -67,3 +67,17 @@ Rules for any parallel work:
 - When the parallel tasks share an interface or contract, land that contract in a single seed commit on `main` first, then fan out.
 - Start with 2–3 agents on unfamiliar territory; scale to 5 only when the file-disjointness check is obvious.
 - Do not invent ad-hoc role splits (PM / architect / engineer). Plan mode + `/review` already cover the architect/reviewer hat.
+
+## Detail rules
+
+Loaded on demand from `.claude/rules/`:
+
+- Worktree policy, documentation/bugfix/CI detail → [.claude/rules/workflow.md](.claude/rules/workflow.md)
+- Prose style → [.claude/rules/caveman.md](.claude/rules/caveman.md)
+- Security → [.claude/rules/security.md](.claude/rules/security.md)
+- API design → [.claude/rules/api-design.md](.claude/rules/api-design.md)
+- Testing → [.claude/rules/testing.md](.claude/rules/testing.md)
+
+## First-time setup
+
+New clone? Run `bash scripts/install.sh` (idempotent). See [install.md](install.md).

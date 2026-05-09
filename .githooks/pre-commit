@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Refuse commits made from the primary checkout.
+# All work must happen in a worktree (see CLAUDE.md: Worktree Policy).
+
+set -euo pipefail
+
+current_root=$(git rev-parse --show-toplevel)
+primary_root=$(git worktree list --porcelain | awk '$1=="worktree"{print $2; exit}')
+
+if [[ "$current_root" == "$primary_root" ]]; then
+  cat >&2 <<EOF
+pre-commit: refusing commit in the primary checkout.
+
+  Current:  $current_root
+  Primary:  $primary_root
+
+All development belongs in a worktree. Create one and commit there:
+
+  git worktree add ../Claudes-<branch> -b <branch>
+  cd ../Claudes-<branch>
+
+Bypass (not recommended; server-side main protection still applies):
+  git commit --no-verify
+EOF
+  exit 1
+fi
+
+exit 0
